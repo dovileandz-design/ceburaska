@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DI Avataras: Čeburaškos Gidas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --bg: #020617; 
+            --accent: #00eaff; 
+            --glass: rgba(255, 255, 255, 0.05); 
+        }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg); 
+            color: white; 
+            scroll-behavior: smooth; 
+            margin: 0; 
+        }
+        .glass { 
+            background: var(--glass); 
+            backdrop-filter: blur(10px); 
+            border: 1px solid rgba(255,255,255,0.1); 
+        }
+        .hero-photo {
+            position: absolute; 
+            inset: 0; 
+            opacity: 0.2; 
+            mix-blend-mode: luminosity;
+            background-image: url('avatar.png'); 
+            background-size: cover; 
+            background-position: center;
+            filter: grayscale(100%) contrast(120%); 
+            pointer-events: none;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 5px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: var(--glass); border-radius: 10px; }
+        
+        @keyframes pulse-cyan {
+            0% { box-shadow: 0 0 0 0 rgba(0, 234, 255, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(0, 234, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 234, 255, 0); }
+        }
+        .btn-pulse { animation: pulse-cyan 2s infinite; }
+    </style>
+</head>
+<body class="selection:bg-cyan-500/30 overflow-x-hidden">
+
+    <!-- Navigacija -->
+    <nav class="fixed w-full z-50 glass border-b border-white/5 px-6 h-16 flex items-center justify-between">
+        <span class="font-bold text-xl tracking-tight text-[#00eaff] flex items-center gap-2">
+            <span class="w-2 h-2 bg-[#00eaff] rounded-full"></span>
+            AvatarAI
+        </span>
+        <div class="hidden md:flex gap-8 text-sm font-medium opacity-70">
+            <button onclick="scrollToId('video')" class="hover:text-[#00eaff] transition-colors">Rezultatas</button>
+            <button onclick="scrollToId('procesas')" class="hover:text-[#00eaff] transition-colors">Procesas</button>
+            <button onclick="scrollToId('klausk')" class="hover:text-[#00eaff] transition-colors underline decoration-[#00eaff]/30">Pokalbis</button>
+        </div>
+    </nav>
+
+    <!-- Hero Sekcija -->
+    <header class="relative min-h-screen flex items-center justify-center text-center px-6">
+        <div class="hero-photo"></div>
+        <div class="relative z-10 max-w-4xl">
+            <div class="inline-block px-4 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 text-xs font-bold mb-6 tracking-widest uppercase">
+                Projekto Atnaujinimas 2.0
+            </div>
+            <h1 class="text-6xl md:text-8xl font-extrabold mb-8 tracking-tighter leading-none">
+                Čeburaškos <span class="text-[#00eaff] drop-shadow-[0_0_15px_rgba(0,234,255,0.4)]">DI</span> atgimimas
+            </h1>
+            <p class="text-xl opacity-70 mb-12 leading-relaxed max-w-2xl mx-auto">
+                Kaip naudojant Gemini, ElevenLabs ir HeyGen technologijas sukurti gyvą legendinio personažo avatarą.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <button onclick="scrollToId('video')" class="bg-[#00eaff] text-black px-10 py-5 rounded-2xl font-bold hover:scale-105 transition-all btn-pulse">
+                    Žiūrėti video
+                </button>
+                <button onclick="scrollToId('klausk')" class="glass px-10 py-5 rounded-2xl font-bold hover:bg-white/10 transition-all border border-white/20">
+                    Pasikalbėti
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Video Rezultatas -->
+    <section id="video" class="py-32 max-w-5xl mx-auto px-6">
+        <h2 class="text-4xl font-bold mb-4 text-center">Galutinis rezultatas</h2>
+        <p class="text-center opacity-50 mb-12">HeyGen AI sujungtas su emociniu įgarsinimu</p>
+        <div class="glass rounded-[2.5rem] overflow-hidden shadow-2xl border border-white/10 p-2">
+            <video controls class="w-full rounded-[2rem] aspect-video object-cover bg-black" poster="avatar.png">
+                <source src="video.mp4" type="video/mp4">
+                Jūsų naršyklė nepalaiko vaizdo įrašų.
+            </video>
+        </div>
+    </section>
+
+    <!-- Proceso žingsniai -->
+    <section id="procesas" class="py-32 bg-white/[0.02] border-y border-white/5">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-4xl font-bold mb-16 text-center">Darbo procesas</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- 01 Vaizdas -->
+                <div class="glass p-8 rounded-[2rem] hover:border-cyan-500/30 transition-all">
+                    <div class="w-12 h-12 bg-cyan-500/20 rounded-xl flex items-center justify-center text-cyan-400 font-bold mb-6">01</div>
+                    <h3 class="text-xl font-bold mb-4">Vizualas</h3>
+                    <img src="avatar.png" class="rounded-2xl w-full aspect-square object-cover mb-4 border border-white/10" onerror="this.src='https://placehold.co/400?text=Nuotrauka+nerasta'">
+                    <p class="text-sm opacity-60">Sukurta naudojant Gemini Vision modelį, siekiant išlaikyti nostalgiją moderniame fone.</p>
+                </div>
+
+                <!-- 02 Garsas -->
+                <div class="glass p-8 rounded-[2rem] hover:border-cyan-500/30 transition-all flex flex-col">
+                    <div class="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center text-purple-400 font-bold mb-6">02</div>
+                    <h3 class="text-xl font-bold mb-4">Garsas</h3>
+                    <div class="bg-black/40 p-6 rounded-2xl mb-4 flex-1 flex flex-col justify-center">
+                        <p class="text-xs opacity-40 mb-2 uppercase tracking-widest">Garso pavyzdys</p>
+                        <audio controls class="w-full filter invert opacity-80 brightness-200">
+                            <source src="audio.mp3" type="audio/mpeg">
+                        </audio>
+                    </div>
+                    <p class="text-sm opacity-60">ElevenLabs klonuotas balsas suteikia Čeburaškai emocinį gylį ir unikalų tembrą.</p>
+                </div>
+
+                <!-- 03 Animacija -->
+                <div class="glass p-8 rounded-[2rem] hover:border-cyan-500/30 transition-all">
+                    <div class="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center text-orange-400 font-bold mb-6">03</div>
+                    <h3 class="text-xl font-bold mb-4">Animacija</h3>
+                    <div class="aspect-video rounded-2xl overflow-hidden bg-black/40 border border-white/5">
+                        <video muted loop autoplay playsinline class="w-full h-full object-cover">
+                            <source src="video.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <p class="text-sm opacity-60 mt-4">HeyGen technologija sinchronizuoja lūpų judesius su sugeneruotu garso takeliu.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Sekcija -->
+    <section id="klausk" class="py-32 px-6">
+        <div class="max-w-4xl mx-auto glass p-8 md:p-12 rounded-[3.5rem] border border-cyan-500/20">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="w-16 h-16 rounded-full border-2 border-[#00eaff] overflow-hidden">
+                    <img src="avatar.png" alt="Avatar" class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold">Pokalbis su Čeburaška</h2>
+                    <p class="text-xs text-[#00eaff] opacity-70 tracking-widest uppercase">Prisijungęs ir pasiruošęs bendrauti</p>
+                </div>
+            </div>
+            
+            <div id="chat-box" class="space-y-6 mb-8 h-[450px] overflow-y-auto pr-4 custom-scrollbar flex flex-col">
+                <div class="bg-white/5 p-5 rounded-3xl rounded-tl-none text-sm self-start max-w-[85%] text-white/90 border border-white/10 leading-relaxed shadow-lg">
+                    Labas, mielas drauge! Esu Čeburaška. Nors mano ausys didelės, aš labai gerai moku klausytis. Apie ką pasikalbėsime šiandien? Ar nori sužinoti, kaip sekasi Genai?
+                </div>
+            </div>
+
+            <div class="relative group">
+                <input type="text" id="user-input" placeholder="Rašykite Čeburaškai..." 
+                       class="w-full bg-white/5 border border-white/10 px-8 py-5 rounded-3xl focus:outline-none focus:border-[#00eaff]/50 text-white transition-all shadow-inner">
+                <button id="send-btn" class="absolute right-3 top-2 bottom-2 bg-[#00eaff] text-black px-8 rounded-2xl font-bold hover:scale-105 active:scale-95 transition-all shadow-lg">
+                    Siųsti
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/5 text-center text-xs opacity-40">
+        <p>&copy; 2024 AvatarAI Projektas. Sukurta mokymosi tikslais.</p>
+    </footer>
+
+    <script>
+        function scrollToId(id) {
+            document.getElementById(id).scrollIntoView({behavior:'smooth'});
+        }
+
+        const chatBox = document.getElementById('chat-box');
+        const input = document.getElementById('user-input');
+        const btn = document.getElementById('send-btn');
+        let chatHistory = [];
+
+        function addMsg(text, role) {
+            const wrapper = document.createElement('div');
+            wrapper.className = role === 'user' ? 'flex justify-end w-full' : 'flex justify-start w-full';
+            
+            const d = document.createElement('div');
+            d.className = role === 'user' 
+                ? 'bg-[#00eaff]/10 p-5 rounded-3xl rounded-tr-none text-sm max-w-[85%] text-[#00eaff] border border-[#00eaff]/20 shadow-lg' 
+                : 'bg-white/5 p-5 rounded-3xl rounded-tl-none text-sm max-w-[85%] text-white/90 border border-white/10 shadow-lg';
+            
+            d.textContent = text;
+            wrapper.appendChild(d);
+            chatBox.appendChild(wrapper);
+            chatBox.scrollTo({ top: chatBox.scrollHeight, behavior: 'smooth' });
+        }
+
+        async function send() {
+            const val = input.value.trim();
+            if(!val) return;
+            
+            addMsg(val, 'user');
+            input.value = '';
+            
+            const typing = document.createElement('div'); 
+            typing.className='text-xs text-cyan-400 opacity-60 ml-4 italic py-2'; 
+            typing.textContent='Čeburaška galvoja...'; 
+            chatBox.appendChild(typing);
+            chatBox.scrollTop = chatBox.scrollHeight;
+            
+            try {
+                // Svarbu: Šis API kelias veiks, jei įkelsi api/chat.js į Vercel
+                const r = await fetch("/api/chat", { 
+                    method: 'POST', 
+                    headers: {'Content-Type': 'application/json'}, 
+                    body: JSON.stringify({message: val, history: chatHistory}) 
+                });
+                
+                const res = await r.json();
+                chatBox.removeChild(typing);
+                
+                if (res.reply) {
+                    addMsg(res.reply, 'ai');
+                    chatHistory.push({role:'user', content:val}, {role:'model', content:res.reply});
+                    if(chatHistory.length > 10) chatHistory.splice(0,2);
+                } else {
+                    addMsg("Kažkas nutiko su mano mintimis... Bandyk dar kartą!", 'ai');
+                }
+            } catch (err) { 
+                if(chatBox.contains(typing)) chatBox.removeChild(typing); 
+                addMsg("Oi, atrodo, nutrūko ryšys su mano apelsinų dėže. Įsitikink, kad serveris veikia.", 'ai'); 
+                console.error(err);
+            }
+        }
+
+        btn.onclick = send;
+        input.onkeypress = (e) => { if(e.key==='Enter') send(); };
+    </script>
+</body>
+</html>
